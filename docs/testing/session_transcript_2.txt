@@ -1,0 +1,12 @@
+BrewBot usability test, session transcript (before our final fixes)
+Copied from BrewBot's chat window during a test session with one of our testers.
+This session found three problems: "wanna latte" was read as a drink name, "a vanilla shot"
+added an extra espresso shot, and "What?" was not understood. All three were fixed afterwards.
+
+Hi, I'm BrewBot! I can take your pickup order for Bean & Brew. You can talk to me with the mic button or type your answers. What would you like to drink? We have lattes, cappuccinos, americanos, mochas, cold brew, chai lattes and tea.
+Yeah, I wanna latte medium sized. I would like it iced and put whole milk and for extras I would like a vanilla shot.
+ Heard by voice
+Okay. That's a medium iced drink with whole milk, vanilla syrup and an extra shot. Sorry, we don't have a Wanna latte, but we have lattes with vanilla or caramel syrup. What would you like to drink? We have lattes, cappuccinos, americanos, mochas, cold brew, chai lattes and tea.
+What?
+ Heard by voice
+I heard "What?", but I'm not sure what you meant. Which drink would you like?

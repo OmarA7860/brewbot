@@ -566,3 +566,7 @@ input::placeholder, textarea::placeholder { color: #75614f; opacity: 1; }
   .avatar[data-state="speaking"] .moustache { animation: stache .5s ease-in-out infinite; }
 }
 @keyframes stache { 0%, 100% { transform: translateY(0) scaleX(1); } 50% { transform: translateY(1.5px) scaleX(1.04); } }
+
+/* Shown only when index.html is opened as a file (voice can't work there) */
+.file-warning { background: #fde7c8; color: #1f140d; border-bottom: 3px solid #b8692a; padding: 10px 20px; font-size: 15px; line-height: 1.45; }
+.file-warning code { background: #fff; padding: 1px 5px; border-radius: 4px; font-size: 14px; }

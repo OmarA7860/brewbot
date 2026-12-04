@@ -3,8 +3,8 @@
  * ------
  * Turns what the user typed or said into structured information BrewBot
  * can act on. This is deliberately simple and rule based: it looks for menu
- * words, numbers, times and a short list of commands. No AI service is
- * used, so it is fast, predictable and easy to explain.
+ * words, numbers, times and a short list of commands. It does not call any
+ * outside service, so it is fast, predictable and easy to explain.
  *
  * The main function is BB.NLU.understand(text, currentSlot, now). It returns:
  *   values       slot values found, e.g. { size: 'large', milk: 'oat' }

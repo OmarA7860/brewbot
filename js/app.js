@@ -953,3 +953,20 @@
   });
   setTimeout(function () { BB.Speech.loadNaturalVoice(); }, 1200);
 })();
+
+/* Opened by double-clicking index.html (file:///)? Browsers block the
+ * microphone there, so say so plainly instead of leaving the Talk button
+ * silently broken (visibility of system status, help users recover). */
+(function () {
+  if (location.protocol !== 'file:') return;
+  function show() {
+    var box = document.createElement('div');
+    box.className = 'file-warning';
+    box.setAttribute('role', 'alert');
+    box.innerHTML = '<strong>Voice input is off because this page was opened as a file.</strong> ' +
+      'Typing and the buttons still work. For voice, run <code>start-windows.bat</code> or <code>start-mac.command</code> ' +
+      'and use <code>http://localhost:8000</code>, or open the live link in the README.';
+    document.body.insertBefore(box, document.body.firstChild);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show); else show();
+})();
