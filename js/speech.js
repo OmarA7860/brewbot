@@ -69,6 +69,17 @@ BB.Speech = (function () {
       voices.find(function (x) { return /^en/i.test(x.lang); }) || null;
   }
 
+  /* Switch to an English voice installed on the computer (more reliable in
+     Chrome than its online Google voices). Returns true if it switched. */
+  function useLocalVoice() {
+    if (!synth) return false;
+    var voices = synth.getVoices().filter(function (x) { return x.localService && /^en/i.test(x.lang); });
+    var v = voices.find(function (x) { return /^en(-|_)GB/i.test(x.lang); }) || voices[0];
+    if (!v || v === chosenVoice) return false;
+    chosenVoice = v;
+    return true;
+  }
+
   if (synth) {
     pickVoice();
     if (typeof synth.onvoiceschanged !== 'undefined') synth.onvoiceschanged = pickVoice;
@@ -160,7 +171,7 @@ BB.Speech = (function () {
     function job(i) {
       if (!jobs[i]) {
         // A slow computer should never leave BrewBot stuck: after 12 seconds, give up on this part.
-        var timeout = new Promise(function (_, reject) { setTimeout(function () { reject(new Error('slow')); }, 12000); });
+        var timeout = new Promise(function (_, reject) { setTimeout(function () { reject(new Error('slow')); }, i === 0 ? 6000 : 10000); });
         jobs[i] = Promise.race([neural.tts.generate(parts[i], { voice: KOKORO_VOICE, speed: VOICE_RATE }), timeout]);
       }
       return jobs[i];
@@ -180,8 +191,16 @@ BB.Speech = (function () {
         src.connect(ctx.destination);
         src.onended = function () { if (currentSource === src) currentSource = null; play(i + 1); };
         currentSource = src;
+        if (ctx.state !== 'running') {
+          // The browser is blocking audio, so this would stay silent: use the browser voice.
+          throw new Error('audio blocked');
+        }
         if (!started) { started = true; if (onStart) onStart(); }
         src.start();
+        // Never wait forever for a part to finish playing.
+        var guard = setTimeout(function () { if (currentSource === src) { try { src.stop(); } catch (e) {} } }, (buffer.duration + 2) * 1000);
+        var ended = src.onended;
+        src.onended = function () { clearTimeout(guard); ended(); };
       }).catch(function () {
         // If the neural voice fails mid-reply, finish with the browser voice.
         if (token !== speakToken) return;
@@ -363,20 +382,38 @@ BB.Speech = (function () {
     });
     var index = 0;
     var fallback = setTimeout(finish, 2000 + clean.split(/\s+/).length * 520 / Math.max(VOICE_RATE, 0.5));
+    var retried = false;
     speaking = true;
     function next() {
       if (token !== speakToken) return;
       if (index >= chunks.length) { clearTimeout(fallback); finish(); return; }
-      var u = new SpeechSynthesisUtterance(chunks[index++]);
+      var text = chunks[index++];
+      var started = false;
+      var u = new SpeechSynthesisUtterance(text);
       if (chosenVoice) u.voice = chosenVoice;
       u.lang = chosenVoice ? chosenVoice.lang : 'en-GB';
       u.rate = VOICE_RATE;
       u.pitch = VOICE_PITCH;
+      u.onstart = function () { started = true; };
       u.onend = next;
-      u.onerror = next;
+      u.onerror = function () { started = true; next(); };
+      // Chrome sometimes leaves speech paused, or its online Google voices
+      // never start. If nothing has started after 3 seconds, switch to a
+      // voice installed on the computer and try once more; if that fails
+      // too, move on (the reply is always on screen as text).
+      setTimeout(function () {
+        if (started || token !== speakToken) return;
+        synth.cancel();
+        var local = !retried && useLocalVoice();
+        retried = true;
+        if (local) { index--; next(); }
+        else { clearTimeout(fallback); finish(); }
+      }, 3000);
+      if (synth.paused) synth.resume();
       synth.speak(u);
     }
-    next();
+    // Chrome can drop speech queued straight after cancel(), so wait a moment.
+    setTimeout(next, 60);
   }
 
   function stopSpeaking() {
