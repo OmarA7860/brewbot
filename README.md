@@ -4,7 +4,7 @@ BrewBot is a voice and text ordering assistant for Bean & Brew, a made-up campus
 
 We made it for our SOFE4850 User Experience Design project at Ontario Tech University (Fall 2026).
 
-**Live site:** https://OmarA7860.github.io/brewbot/ (use Microsoft Edge or Google Chrome on a computer)
+**Live site:** https://OmarA7860.github.io/brewbot/ (use Microsoft Edge or Google Chrome on a computer. Works best on Edge)
 
 ![BrewBot ordering page](docs/screenshots/main.png)
 
