@@ -951,7 +951,13 @@
     voiceStatus.hidden = !none;
     voiceStatus.setAttribute('data-state', st.state);
   });
-  setTimeout(function () { BB.Speech.loadNaturalVoice(); }, 1200);
+  // The downloadable neural voice is turned off by default. Generating speech
+  // on the computer froze the page on slower laptops in Chrome (the mic and
+  // buttons stopped responding), so Chrome now uses its own voice. Edge has a
+  // natural voice built in. Add ?voice=natural to the address to try it anyway.
+  if (/[?&]voice=natural\b/.test(location.search)) {
+    setTimeout(function () { BB.Speech.loadNaturalVoice(); }, 1200);
+  }
 })();
 
 /* Opened by double-clicking index.html (file:///)? Browsers block the

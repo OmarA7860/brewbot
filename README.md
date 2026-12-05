@@ -53,7 +53,7 @@ The first time you press Talk, the browser will ask to use your microphone. Clic
 ### If something doesn't work in Chrome
 
 - **The Talk button does nothing, or BrewBot says it can't use your microphone.** Check that the address starts with `http://localhost` or `https://`, not `file:///`. Then click the icon on the left of the address bar, set Microphone to Allow, and refresh the page.
-- **The voice sounds robotic at first.** The first time you use Chrome, BrewBot downloads a more natural voice in the background, which can take a minute on a slow connection. Until then it uses Chrome's own voice. Edge has a natural voice built in, so it sounds right straight away.
+- **The voice sounds more robotic than in Edge.** That's normal. Edge has a natural-sounding voice built in, and Chrome doesn't, so in Chrome BrewBot uses Chrome's own voice. If that voice doesn't start, BrewBot switches to a voice installed on your computer after a few seconds. For the best voice, use Edge.
 - **No sound.** Check your volume, and check that Voice on is selected on the left side of the page.
 - **Voice input stops working.** Chrome's speech recognition needs an internet connection. Typing and the buttons always work, even offline.
 - **The page looks out of date.** Press Ctrl + F5 (Cmd + Shift + R on a Mac), or open it in a private window.
@@ -138,7 +138,7 @@ Our personas, user journey, task flow, conversation flowcharts and wireframes ar
 
 ## Built with
 
-Plain HTML, CSS and JavaScript, with no frameworks and no build step. Voice input uses the browser's built-in Web Speech API. Spoken replies use Edge's built-in natural voices. In other browsers they use [Kokoro](https://github.com/hexgrad/kokoro), an open-source text-to-speech model that runs in the browser through `kokoro-js`, with the browser's own voice as a backup. The avatar and drink drawings are SVG, animated with CSS.
+Plain HTML, CSS and JavaScript, with no frameworks and no build step. Voice input uses the browser's built-in Web Speech API. Spoken replies use Edge's built-in natural voices, or the browser's own voice in Chrome. There is also an optional open-source voice, [Kokoro](https://github.com/hexgrad/kokoro), that runs in the browser through `kokoro-js`. It is off by default because it made the page slow on some laptops, but you can try it by adding `?voice=natural` to the end of the address. The avatar and drink drawings are SVG, animated with CSS.
 
 ## Team
 
